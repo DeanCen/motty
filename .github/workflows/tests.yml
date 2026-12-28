@@ -133,7 +133,9 @@ jobs:
   windows:
     name: Go tests (Windows)
     runs-on: windows-latest
-    timeout-minutes: 15
+    # Post-job saving of the Windows Go caches can take 8-10 minutes after
+    # the test steps pass, so leave headroom beyond the 15-minute limit.
+    timeout-minutes: 20
     steps:
       - name: Check the sources out the way a Windows developer's git does
         run: git config --global core.autocrlf true
